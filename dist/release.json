@@ -1,0 +1,15 @@
+{
+ "version": "15.0.0",
+ "file": "Accrual_Agent_UI5_Windows_v15_sanitized.zip",
+ "date": "2026-11-29",
+ "bytes": 425980,
+ "sha256": "0a90c95061ff8e7b8bbc5580812b499a52a2b884b4a2014cc651cc6538e6551f",
+ "files": 105,
+ "excluded": [
+  "credentials/.env",
+  "databases and logs",
+  "SAP definition files",
+  "finance import files and saved reports",
+  "internal handovers and review notes"
+ ]
+}

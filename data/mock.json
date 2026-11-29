@@ -1,0 +1,675 @@
+{
+ "_note": "SYNTHETIC SAMPLE DATA for the mock source. Not real. Same shape as the canonical contract (webapp/data/Schema.js).",
+ "periodStatus": [
+  {
+   "company_code": "1000",
+   "fiscal_year": "2026",
+   "period": "2026-11",
+   "status": "OPEN",
+   "is_year_end": false,
+   "is_special": false,
+   "snapshot_id": "demo-v42",
+   "snapshot_ts": "@now-2h"
+  },
+  {
+   "company_code": "1000",
+   "fiscal_year": "2026",
+   "period": "2026-10",
+   "status": "CLOSED",
+   "is_year_end": false,
+   "is_special": false,
+   "snapshot_id": "demo-v41",
+   "snapshot_ts": "@now-2h"
+  },
+  {
+   "company_code": "1000",
+   "fiscal_year": "2026",
+   "period": "2026-12",
+   "status": "OPEN",
+   "is_year_end": true,
+   "is_special": false,
+   "snapshot_id": "demo-v42",
+   "snapshot_ts": "@now-2h"
+  }
+ ],
+ "policy": [
+  {
+   "company_code": "1000",
+   "company_currency": "USD",
+   "global_currency": "EUR",
+   "ledgers": "0L",
+   "accrual_doc_type": "SA",
+   "line_threshold": 50,
+   "escalation_threshold": 100000,
+   "tie_out_tolerance": 1,
+   "grir_treatment": "SKIP",
+   "prorate_partial": false,
+   "rate_type": "M",
+   "global_rate_type": "M",
+   "line_split": 900,
+   "freshness_hours": 36,
+   "year_end_same_as_month_end": false,
+   "require_cost_center": true,
+   "estimate_range": 0.15,
+   "estimate_lookback": 6
+  }
+ ],
+ "accountMapping": [
+  {
+   "company_code": "1000",
+   "accrual_type": "PO",
+   "expense_account": "640000",
+   "liability_account": "217000",
+   "doc_type": "SA"
+  },
+  {
+   "company_code": "1000",
+   "accrual_type": "SES",
+   "expense_account": "650000",
+   "liability_account": "217000",
+   "doc_type": "SA"
+  },
+  {
+   "company_code": "1000",
+   "accrual_type": "GRIR",
+   "expense_account": "191100",
+   "liability_account": "217000",
+   "doc_type": "SA"
+  },
+  {
+   "company_code": "1000",
+   "accrual_type": "CONTRACT",
+   "expense_account": "660000",
+   "liability_account": "217100",
+   "doc_type": "SA"
+  }
+ ],
+ "estimateAllowlist": [
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01"
+  }
+ ],
+ "costCenters": [
+  {
+   "company_code": "1000",
+   "cost_center": "CC1010",
+   "blocked": false,
+   "profit_center": "PC10"
+  },
+  {
+   "company_code": "1000",
+   "cost_center": "CC2020",
+   "blocked": false,
+   "profit_center": "PC20"
+  },
+  {
+   "company_code": "1000",
+   "cost_center": "CC2030",
+   "blocked": false,
+   "profit_center": "PC20"
+  },
+  {
+   "company_code": "1000",
+   "cost_center": "CC9999",
+   "blocked": true,
+   "profit_center": "PC99"
+  }
+ ],
+ "glAccounts": [
+  {
+   "company_code": "1000",
+   "gl_account": "640000",
+   "blocked": false,
+   "name": "External services"
+  },
+  {
+   "company_code": "1000",
+   "gl_account": "650000",
+   "blocked": false,
+   "name": "Consulting"
+  },
+  {
+   "company_code": "1000",
+   "gl_account": "660000",
+   "blocked": false,
+   "name": "Rent and leases"
+  },
+  {
+   "company_code": "1000",
+   "gl_account": "670000",
+   "blocked": false,
+   "name": "Utilities"
+  },
+  {
+   "company_code": "1000",
+   "gl_account": "191100",
+   "blocked": false,
+   "name": "GR/IR clearing"
+  },
+  {
+   "company_code": "1000",
+   "gl_account": "217000",
+   "blocked": false,
+   "name": "Accrued liabilities"
+  },
+  {
+   "company_code": "1000",
+   "gl_account": "217100",
+   "blocked": false,
+   "name": "Accrued rent"
+  }
+ ],
+ "fxRates": [
+  {
+   "from_ccy": "USD",
+   "to_ccy": "EUR",
+   "rate_type": "M",
+   "valid_date": "2026-11-01",
+   "rate": 0.92
+  },
+  {
+   "from_ccy": "GBP",
+   "to_ccy": "USD",
+   "rate_type": "M",
+   "valid_date": "2026-11-01",
+   "rate": 1.27
+  },
+  {
+   "from_ccy": "EUR",
+   "to_ccy": "USD",
+   "rate_type": "M",
+   "valid_date": "2026-11-01",
+   "rate": 1.087
+  }
+ ],
+ "poItems": [
+  {
+   "company_code": "1000",
+   "po_number": "4500001001",
+   "item": "10",
+   "vendor_id": "V100",
+   "material_group": "MG10",
+   "uom": "EA",
+   "order_qty": 100,
+   "gr_qty": 100,
+   "invoiced_qty": 60,
+   "net_price": 25,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 100,
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "expense_recognised_at_gr": true,
+   "item_text": "Spare parts (expense already posted at GR)"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001002",
+   "item": "10",
+   "vendor_id": "V200",
+   "material_group": "MG20",
+   "uom": "H",
+   "order_qty": 100,
+   "gr_qty": 0,
+   "invoiced_qty": 0,
+   "net_price": 120,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 50,
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "expense_recognised_at_gr": false,
+   "item_text": "Maintenance work due in November"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001003",
+   "item": "10",
+   "vendor_id": "V100",
+   "material_group": "MG10",
+   "uom": "EA",
+   "order_qty": 60,
+   "gr_qty": 40,
+   "invoiced_qty": 10,
+   "net_price": 200,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 40,
+   "gl_account": "640000",
+   "cost_center": "",
+   "expense_recognised_at_gr": false,
+   "item_text": "Equipment, no cost center on the item"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001004",
+   "item": "10",
+   "vendor_id": "V300",
+   "material_group": "MG30",
+   "uom": "H",
+   "order_qty": 20,
+   "gr_qty": 0,
+   "invoiced_qty": 0,
+   "net_price": 300,
+   "price_unit": 1,
+   "doc_currency": "GBP",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 10,
+   "gl_account": "650000",
+   "cost_center": "CC2020",
+   "expense_recognised_at_gr": false,
+   "item_text": "UK consulting, GBP"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001005",
+   "item": "10",
+   "vendor_id": "V400",
+   "material_group": "MG40",
+   "uom": "EA",
+   "order_qty": 5,
+   "gr_qty": 0,
+   "invoiced_qty": 0,
+   "net_price": 12,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 1,
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "expense_recognised_at_gr": false,
+   "item_text": "Small item below threshold"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001006",
+   "item": "10",
+   "vendor_id": "V200",
+   "material_group": "MG20",
+   "uom": "H",
+   "order_qty": 40,
+   "gr_qty": 0,
+   "invoiced_qty": 0,
+   "net_price": 150,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 20,
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "expense_recognised_at_gr": false,
+   "item_text": "Already accrued by finance (manual)"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001007",
+   "item": "10",
+   "vendor_id": "V500",
+   "material_group": "MG50",
+   "uom": "EA",
+   "order_qty": 10,
+   "gr_qty": 0,
+   "invoiced_qty": 0,
+   "net_price": 100,
+   "price_unit": 1,
+   "doc_currency": "CHF",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 10,
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "expense_recognised_at_gr": false,
+   "item_text": "CHF order with no rate"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001008",
+   "item": "10",
+   "vendor_id": "V600",
+   "material_group": "MG60",
+   "uom": "EA",
+   "order_qty": 10,
+   "gr_qty": 0,
+   "invoiced_qty": 0,
+   "net_price": 500,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": false,
+   "final_invoice": false,
+   "deleted": false,
+   "scheduled_qty_due": 10,
+   "gl_account": "640000",
+   "cost_center": "CC9999",
+   "expense_recognised_at_gr": false,
+   "item_text": "Blocked cost center"
+  },
+  {
+   "company_code": "1000",
+   "po_number": "4500001009",
+   "item": "10",
+   "vendor_id": "V700",
+   "material_group": "MG70",
+   "uom": "EA",
+   "order_qty": 10,
+   "gr_qty": 10,
+   "invoiced_qty": 10,
+   "net_price": 10,
+   "price_unit": 1,
+   "doc_currency": "USD",
+   "delivery_complete": true,
+   "final_invoice": true,
+   "deleted": false,
+   "scheduled_qty_due": 10,
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "expense_recognised_at_gr": true,
+   "item_text": "Closed item (ignored)"
+  }
+ ],
+ "serviceEntrySheets": [
+  {
+   "company_code": "1000",
+   "ses_number": "1900000011",
+   "po_number": "4500002001",
+   "item": "10",
+   "vendor_id": "V800",
+   "accepted_value": 12000,
+   "invoiced_value": 4000,
+   "doc_currency": "USD",
+   "status": "ACCEPTED",
+   "posted_to_grir": false,
+   "gl_account": "650000",
+   "cost_center": "CC2020",
+   "item_text": "Consulting accepted in November"
+  },
+  {
+   "company_code": "1000",
+   "ses_number": "1900000012",
+   "po_number": "4500002002",
+   "item": "10",
+   "vendor_id": "V800",
+   "accepted_value": 5000,
+   "invoiced_value": 0,
+   "doc_currency": "USD",
+   "status": "ACCEPTED",
+   "posted_to_grir": true,
+   "gl_account": "650000",
+   "cost_center": "CC2020",
+   "item_text": "Expense already posted through GR/IR"
+  }
+ ],
+ "grirItems": [
+  {
+   "company_code": "1000",
+   "po_number": "4500001003",
+   "item": "10",
+   "gr_value": 8000,
+   "invoice_value": 2000,
+   "doc_currency": "USD"
+  }
+ ],
+ "contracts": [
+  {
+   "company_code": "1000",
+   "contract_id": "C-7001",
+   "vendor_id": "V900",
+   "monthly_fee": 2500,
+   "doc_currency": "USD",
+   "start_date": "2025-01-01",
+   "end_date": "2027-12-31",
+   "last_invoiced_through": "2026-09-30",
+   "active": true,
+   "gl_account": "660000",
+   "cost_center": "CC1010",
+   "item_text": "Office lease"
+  },
+  {
+   "company_code": "1000",
+   "contract_id": "C-7002",
+   "vendor_id": "V910",
+   "monthly_fee": 1000,
+   "doc_currency": "USD",
+   "start_date": "2025-01-01",
+   "end_date": "2026-10-31",
+   "last_invoiced_through": "2026-08-31",
+   "active": true,
+   "gl_account": "660000",
+   "cost_center": "CC1010",
+   "item_text": "Equipment rental, ended in October"
+  },
+  {
+   "company_code": "1000",
+   "contract_id": "C-7003",
+   "vendor_id": "V920",
+   "monthly_fee": 800,
+   "doc_currency": "USD",
+   "start_date": "2024-01-01",
+   "end_date": "2026-06-30",
+   "last_invoiced_through": "2026-06-30",
+   "active": false,
+   "gl_account": "660000",
+   "cost_center": "CC1010",
+   "item_text": "Inactive contract (ignored)"
+  }
+ ],
+ "estimateScopes": [
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "description": "Electricity, head office",
+   "gl_account": "670000",
+   "cost_center": "CC1010",
+   "profit_center": "PC10",
+   "doc_currency": "USD",
+   "seasonality_json": "{\"11\":1.1,\"12\":1.2}"
+  },
+  {
+   "company_code": "1000",
+   "scope_id": "AUDIT-01",
+   "description": "Audit fee (not on the allow-list)",
+   "gl_account": "650000",
+   "cost_center": "CC2020",
+   "profit_center": "PC20",
+   "doc_currency": "USD",
+   "seasonality_json": ""
+  }
+ ],
+ "estimateHistory": [
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "period": "2026-05",
+   "amount": 4200
+  },
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "period": "2026-06",
+   "amount": 4600
+  },
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "period": "2026-07",
+   "amount": 5200
+  },
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "period": "2026-08",
+   "amount": 5300
+  },
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "period": "2026-09",
+   "amount": 4400
+  },
+  {
+   "company_code": "1000",
+   "scope_id": "UTIL-01",
+   "period": "2026-10",
+   "amount": 4000
+  }
+ ],
+ "history": [
+  {
+   "company_code": "1000",
+   "ref_key": "PO:4500001006/10:*",
+   "period": "2026-11",
+   "accrual_type": "PO",
+   "amount_cc": 3000,
+   "reversal_status": "NONE",
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "vendor_id": "V200",
+   "material_group": "MG20",
+   "source": "MANUAL"
+  },
+  {
+   "company_code": "1000",
+   "ref_key": "PO:4500001002/10:DUE_NOT_RECEIVED",
+   "period": "2026-11",
+   "accrual_type": "PO",
+   "amount_cc": 5000,
+   "reversal_status": "NONE",
+   "gl_account": "640000",
+   "cost_center": "CC1010",
+   "vendor_id": "V200",
+   "material_group": "MG20",
+   "source": "AGENT"
+  },
+  {
+   "company_code": "1000",
+   "ref_key": "SES:1900000011/10:ACCEPTED_NOT_INVOICED",
+   "period": "2026-10",
+   "accrual_type": "SES",
+   "amount_cc": 7000,
+   "reversal_status": "PENDING",
+   "gl_account": "650000",
+   "cost_center": "CC2020",
+   "vendor_id": "V800",
+   "material_group": "",
+   "source": "AGENT"
+  },
+  {
+   "company_code": "1000",
+   "ref_key": "PO:4500000900/10:DUE_NOT_RECEIVED",
+   "period": "2026-09",
+   "accrual_type": "PO",
+   "amount_cc": 2000,
+   "reversal_status": "REVERSED",
+   "gl_account": "640000",
+   "cost_center": "CC2020",
+   "vendor_id": "V100",
+   "material_group": "MG10",
+   "source": "AGENT"
+  },
+  {
+   "company_code": "1000",
+   "ref_key": "PO:4500000901/10:DUE_NOT_RECEIVED",
+   "period": "2026-08",
+   "accrual_type": "PO",
+   "amount_cc": 1500,
+   "reversal_status": "REVERSED",
+   "gl_account": "640000",
+   "cost_center": "CC2020",
+   "vendor_id": "V100",
+   "material_group": "MG10",
+   "source": "AGENT"
+  },
+  {
+   "company_code": "1000",
+   "ref_key": "PO:4500000902/10:DUE_NOT_RECEIVED",
+   "period": "2026-07",
+   "accrual_type": "PO",
+   "amount_cc": 1800,
+   "reversal_status": "REVERSED",
+   "gl_account": "640000",
+   "cost_center": "CC2030",
+   "vendor_id": "V100",
+   "material_group": "MG10",
+   "source": "MANUAL"
+  }
+ ],
+ "glSummary": [
+  {
+   "company_code": "1000",
+   "period": "2026-11",
+   "gl_account": "217000",
+   "balance_cc": 42000,
+   "open_item_total_cc": 42000
+  },
+  {
+   "company_code": "1000",
+   "period": "2026-11",
+   "gl_account": "217100",
+   "balance_cc": 5000,
+   "open_item_total_cc": 5000
+  }
+ ],
+ "accrualEngineObjects": [
+  {
+   "company_code": "1000",
+   "object_type": "PO",
+   "reference": "4500001001/10",
+   "period": "2026-10",
+   "planned_amount_cc": 0,
+   "posted_amount_cc": 0,
+   "status": "NO_ACCRUAL",
+   "last_run_date": "2026-10-31",
+   "source_system": "MOCK"
+  },
+  {
+   "company_code": "1000",
+   "object_type": "MANUAL",
+   "reference": "4500001006/10",
+   "period": "2026-11",
+   "planned_amount_cc": 1200,
+   "posted_amount_cc": 0,
+   "status": "PLANNED",
+   "last_run_date": "",
+   "source_system": "MOCK"
+  }
+ ],
+ "serviceInfo": [
+  {
+   "service_id": "ZACCR_SRV",
+   "service_version": "mock-1",
+   "s4_release": "synthetic",
+   "system_id": "MOCK",
+   "snapshot_id": "SNAP-MOCK",
+   "snapshot_ts": "@now-2h",
+   "capabilities": "PO,SES,GRIR,CONTRACT,ESTIMATE,ACE",
+   "read_only": true
+  }
+ ],
+ "policyDocument": [
+  {
+   "company_code": "1000",
+   "doc_id": "POL-1",
+   "title": "Month-end accrual policy (synthetic sample)",
+   "doc_version": "1.0",
+   "valid_from": "2026-01-01",
+   "approved_by": "finance.demo",
+   "text": "Accrue received-not-invoiced and due-not-received purchase orders, accepted service entry sheets, recurring contracts and allow-listed estimates. Lines under the threshold are excluded. Year-end is on hold."
+  }
+ ]
+}
