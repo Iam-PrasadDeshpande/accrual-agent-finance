@@ -2,7 +2,8 @@ import hashlib
 import streamlit as st
 from app import lib
 
-lib.header("Download & Installation", "Windows application package: latest sanitized release.")
+lib.header("Download & Installation", "Windows application package · Latest sanitized release · ZIP")
+st.markdown("This ZIP is the complete **UI5 application** (the `webapp/` folder, `server.py`, the local stack, tests and docs) packaged for Windows. It is the original app with credentials, databases, SAP-owned definition files, internal handovers and personal paths removed.")
 rel = lib.release()
 data = open(lib.path("dist", rel["file"]), "rb").read()
 actual = hashlib.sha256(data).hexdigest()
