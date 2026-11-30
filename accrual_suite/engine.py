@@ -1,35 +1,22 @@
-"""Shared helpers. Business logic is NOT re-implemented: every number comes from engine/ (the unchanged
-UI5 engine files), run through Node. No SAP, no Portkey, no network: synthetic data only."""
-import hashlib, io, json, os, subprocess
-import streamlit as st
+"""Bridge to the unchanged JavaScript accrual/report engine (engine/), run through Node.
+No business rule is re-implemented here. No Streamlit and no network in this module."""
+import hashlib
+import io
+import json
+import os
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODE_TIMEOUT = 30
-VERSION = "15.0.0"
 
 
 def path(*p):
     return os.path.join(ROOT, *p)
 
 
-@st.cache_data
-def mock():
-    return json.load(open(path("data", "mock.json"), encoding="utf-8"))
-
-
-@st.cache_data
-def mcp_tools():
-    return json.load(open(path("data", "mcp_tools.json"), encoding="utf-8"))
-
-
-@st.cache_data
-def release():
-    return json.load(open(path("dist", "release.json"), encoding="utf-8"))
-
-
-def run_engine(period, mode="Rules", question=None, overrides=None, report=None, datasets=None):
-    """One engine run in a fresh Node process. State lives only in the caller's st.session_state."""
-    req = {"datasets": datasets or mock(), "period": period, "mode": mode}
+def run_engine(datasets, period, mode="Rules", question=None, overrides=None, report=None):
+    """One engine run in a fresh Node process; nothing is shared between calls."""
+    req = {"datasets": datasets, "period": period, "mode": mode}
     if question:
         req["question"] = question
     if overrides:
@@ -48,7 +35,7 @@ def flat(l):
 
 
 def workbook_bytes(rec):
-    """Excel workbook of one run: summary, lines, gates, simulated journals. Built from the engine record."""
+    """Excel workbook of one run (summary, lines, gates, simulated journals), built from the engine record."""
     import pandas as pd
     s = rec.get("summary") or {}
     lines = pd.DataFrame([flat(l) for l in rec["lines"]])
@@ -69,12 +56,9 @@ def workbook_bytes(rec):
     return buf.getvalue()
 
 
+def sha256_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+
 def sha256_file(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
-
-
-def header(title, sub=None):
-    st.title(title)
-    if sub:
-        st.caption(sub)
-    st.info("Synthetic data only. Nothing here connects to SAP, Portkey or any posting service; posting is simulated.")
